@@ -1,0 +1,10 @@
+note DustBank proof: sub-cent micro-unit scale and dust remainder conservation
+value cents_per_dollar is 100
+value dust_per_cent is 1000
+step dust_per_dollar is cents_per_dollar times dust_per_cent
+step total_units is whole_units plus dust_remainder
+step recovered_dust is total_units minus whole_units
+claim dust_per_dollar same as 100000
+claim recovered_dust same as dust_remainder
+ask dust_per_dollar
+note [W] DustBank proves 100 cents at 1000 micro-units per cent equals 100000 units per dollar and conserves dust remainders, with 2 claims settled true and 0 failed.
