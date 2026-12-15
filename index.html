@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DustBank</title>
-<meta name="description" content="Sell Algorand dust for ALGO in groups you sign. 1% fee, capped by a contract on chain. Iterative Infinity holders pay nothing.">
+<meta name="description" content="Sell Algorand tokens for ALGO in groups you sign. Fee of at most 1%, capped by a contract on chain. Iterative Infinity holders pay nothing.">
 <link rel="icon" href="logo.svg">
 <script type="importmap">
 {"imports":{
@@ -44,8 +44,8 @@ code{overflow-wrap:anywhere}
 <header><img src="logo.svg" alt="" width="72" height="72"><div><h1>DustBank</h1><p>Iterative Infinity</p></div></header>
 <main>
 <section>
-<p>Sell the dust tokens in your Algorand wallet for ALGO. Each token is closed out too, which frees the 0.1 ALGO it was locking. You sign everything in your own wallet; nobody else ever holds your coins.</p>
-<p>The fee is 1%. A contract on chain checks every sale and refuses a bigger fee, or any sale that would leave you with less ALGO than you started with. Holders of Iterative Infinity pay nothing.</p>
+<p>Sell the tokens in your Algorand wallet for ALGO. This offers every token that has a Tinyman ALGO pool, whatever it is worth, except frozen ones and ones your wallet created. Each token sold is closed out too, which frees the 0.1 ALGO it was locking. You sign everything in your own wallet; nobody else ever holds your coins.</p>
+<p>The fee is 1%. A contract on chain checks every sale and refuses a bigger fee, or any sale that would leave you with less spendable ALGO than you started with. Holders of Iterative Infinity pay nothing.</p>
 <p>The contract does not judge prices. This page refuses to sell more than 1% under Tinyman's quote, and Pera shows you each minimum before you sign.</p>
 <p class="net" id="net">TestNet: its ALGO has no value. MainNet: not deployed yet.</p>
 <form id="look"><label for="who">Wallet address or NFD name</label>
@@ -63,7 +63,7 @@ code{overflow-wrap:anywhere}
 <section>
 <h2>The referee, in public</h2>
 <p id="totals">Loading…</p>
-<p>What it enforces in code: the fee is at most 1% of what you gained, measured on chain; you never end with less ALGO, or nothing happens; every token you send goes into a Tinyman swap for ALGO, and closing a token out requires selling your whole balance first; the only ALGO you send is the fee; no other app, no rekey, no clawback, no change to any token's settings. It holds nothing, sends nothing, and can never be changed or deleted.</p>
+<p>What it enforces in code: the fee is at most 1% of what you gained, measured on chain; you never end with less spendable ALGO, or nothing happens; every token you send goes into a Tinyman swap for ALGO, and closing a token out requires selling your whole balance first; the only ALGO you send is the fee; no other app, no rekey, no clawback, no change to any token's settings. It holds nothing, sends nothing, and can never be changed or deleted.</p>
 <p>What it cannot enforce: the price, and a page could build a sale without it. Check that the first and last steps your wallet shows call app <a id="applink"></a>.</p>
 </section>
 </main>
@@ -105,7 +105,7 @@ function show(p) {
     for (const r of p.rows.filter(r => r.status === 'sell').slice(i * 4, i * 4 + 4))
       steps.push(`Sell ${units(r.amount, r.decimals)} ${r.unit || r.name} on Tinyman for at least ${algo(r.minOut)} ALGO, then close it out to free 0.1 ALGO.`);
     if (g.fee) steps.push(`Pay the 1% fee, ${algo(g.fee)} ALGO, to ${short(p.guard.fee_address)}.`);
-    steps.push('Referee ends: it checks the fee is at most 1% and you came out ahead, or the whole group fails.');
+    steps.push('Referee ends: it checks the fee is at most 1% and your spendable ALGO did not go down, or the whole group fails.');
   });
   $('steps').replaceChildren(...steps.map(s => Object.assign(document.createElement('li'), { textContent: s })));
   $('result').hidden = false;

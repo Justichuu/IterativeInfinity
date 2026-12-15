@@ -1,7 +1,7 @@
 {
   "private": true,
   "type": "module",
-  "description": "The signing page's libraries, pinned. The page loads the same versions from esm.sh; node uses these for tests/page.test.mjs.",
+  "description": "Libraries used by sweep.js and tests/page.test.mjs, pinned to the versions index.html loads from esm.sh. index.html also loads @perawallet/connect 1.6.1.",
   "dependencies": {
     "algosdk": "3.8.0",
     "@tinymanorg/tinyman-js-sdk": "5.1.4"
