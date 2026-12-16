@@ -196,4 +196,4 @@ Rebuild the contract after any edit, then rerun the tests:
 
 ## Licence
 
-This repository has no licence file yet.
+MIT. See [LICENSE](LICENSE). The libraries it loads keep their own licences.

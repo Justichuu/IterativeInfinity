@@ -1,5 +1,6 @@
 {
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Libraries used by sweep.js and tests/page.test.mjs, pinned to the versions index.html loads from esm.sh. index.html also loads @perawallet/connect 1.6.1.",
   "dependencies": {
