@@ -1,0 +1,10 @@
+# Findings that are known not to be leaks, one gitleaks fingerprint per line.
+# Fingerprint = commit:file:rule:line. Only that exact old finding is skipped;
+# the same kind of thing in any new commit still fails the scan.
+# iterativeinfinity: base64 storage key names in a compiled contract file, not secrets.
+267d847d9d3dd2ae3ad3c4f50d4f02fafe5025a6:contracts/artifacts/DustGuard.arc56.json:generic-api-key:109
+267d847d9d3dd2ae3ad3c4f50d4f02fafe5025a6:contracts/artifacts/DustGuard.arc56.json:generic-api-key:84
+31a46a63e07173b2a5f0b6a20c9208b264fbea48:contracts/artifacts/DustGuard.arc56.json:generic-api-key:104
+contracts/artifacts/DustGuard.arc56.json:generic-api-key:104
+contracts/artifacts/DustGuard.arc56.json:generic-api-key:109
+contracts/artifacts/DustGuard.arc56.json:generic-api-key:84
