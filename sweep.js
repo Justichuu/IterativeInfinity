@@ -105,14 +105,20 @@ export async function plan(network, address) {
   return { guard, holder, rows, groups };
 }
 
-/** Submit signed groups one after another; returns each group's first transaction id. */
+/** Submit signed groups one after another; returns each group's first transaction id.
+ *  On a failure the error carries `sent`: the ids of groups the network had already accepted. */
 export async function submit(network, signedGroups) {
   const client = new algosdk.Algodv2('', NETWORKS[network].algod, '');
   const ids = [];
-  for (const signed of signedGroups) {
-    const { txid } = await client.sendRawTransaction(signed).do();
-    await algosdk.waitForConfirmation(client, txid, 10);
-    ids.push(txid);
+  try {
+    for (const signed of signedGroups) {
+      const { txid } = await client.sendRawTransaction(signed).do();
+      ids.push(txid);
+      await algosdk.waitForConfirmation(client, txid, 10);
+    }
+  } catch (e) {
+    e.sent = ids;
+    throw e;
   }
   return ids;
 }
