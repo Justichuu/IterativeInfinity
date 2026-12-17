@@ -78,6 +78,8 @@ def groups(client, owner, fee_address, sells, params, app_id, witness, holder):
                 continue
             legs += txns
             gain += out + scan.SLOT
+        if not legs:                                  # every token here was skipped: begin and end alone would
+            continue                                  # only cost network fees, and the guard refuses that group
         network = sum(t.fee for t in legs) + overhead * NETWORK_FEE   # the owner pays every fee in the group
         fee = 0 if holder else fee_for(gain - network)
         pay = [transaction.PaymentTxn(owner, params, fee_address, fee, note=b'dustbank 1%')] if fee else []

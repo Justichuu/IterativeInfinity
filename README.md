@@ -135,6 +135,8 @@ so it is weak evidence and the exhaustive mode is the one that counts.
 | `tests/page.test.mjs` | The page's logic sells a TestNet token through the deployed guard, for real, and a 2% fee is refused. |
 | `tests/fuzz_guard.py` | Random or exhaustive groups, honest and thieving, simulated and judged by outcome alone. |
 | `tests/test_testnet_guard.py` | On TestNet: a token-for-token swap before a close-out is refused. |
+| `tests/test_scan.py` | `scan.py`'s verdicts and name lookup, with no network. |
+| `tests/sweep.offline.test.mjs` | `sweep.js`'s sending and name lookup, with the SDKs stood in for; no network. |
 | `deploy_testnet.py` | Deploys the guard to TestNet with a test token, pool and seller, and runs one sweep. |
 | `PROOF.idm` | A short piece of arithmetic in IDM notation, about 100,000 units to a dollar. The contract and page do not use it. |
 | `tests/test_leadkit_proof.py` | Checks `PROOF.idm` with LeadKit, a separate project; skips if LeadKit is not found. |

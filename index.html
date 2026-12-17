@@ -136,7 +136,12 @@ $('sign').onclick = async () => {
     const ids = await submit(network, p.groups.map(g => signed.slice(k, k += g.txns.length)));
     say(`Done. ${ids.length} group${ids.length > 1 ? 's' : ''} confirmed: ${ids.map(short).join(', ')}.`, 'ok');
     totals(); look(who);
-  } catch (e) { say(`Nothing was sent: ${e.message}`, 'bad'); $('sign').disabled = false; }
+  } catch (e) {
+    const sent = e.sent || [];   // groups the network accepted before the failure; they may have gone through
+    say(sent.length ? `Stopped: ${e.message}. Already sent: ${sent.map(short).join(', ')}; check them on the explorer.`
+                    : `Nothing was sent: ${e.message}`, 'bad');
+    $('sign').disabled = false;
+  }
 };
 
 totals().catch(e => { $('totals').textContent = `Could not read the referee: ${e.message}`; });
