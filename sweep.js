@@ -41,7 +41,9 @@ export async function guardState(net) {
 /** An NFD name (something.algo) to its first verified address; an address passes through. */
 export async function resolve(name) {
   if (!name.endsWith('.algo')) return name;
-  return (await getJSON(`https://api.nf.domains/nfd/${name}?view=brief`)).caAlgo[0];
+  const [first] = (await getJSON(`https://api.nf.domains/nfd/${name}?view=brief`)).caAlgo || [];
+  if (!first) throw new Error(`${name} has no verified Algorand address`);
+  return first;
 }
 
 const call = (sender, appIndex, signature, suggestedParams) => algosdk.makeApplicationNoOpTxnFromObject(

@@ -25,7 +25,10 @@ def get(url):
 def addresses(args):
     out = []
     for a in args:
-        out += get(f'https://api.nf.domains/nfd/{a}?view=brief')['caAlgo'] if a.endswith('.algo') else [a]
+        found = get(f'https://api.nf.domains/nfd/{a}?view=brief').get('caAlgo') if a.endswith('.algo') else [a]
+        if not found:
+            raise SystemExit(f'{a} has no verified Algorand address')
+        out += found
     return list(dict.fromkeys(out))
 
 
